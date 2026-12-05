@@ -85,7 +85,7 @@ with cuDSS. Without a GPU, Tellus3D uses Intel MKL PARDISO on all CPU cores when
 installed, which is new in version 0.1.3 and is typically 30 to 60 times faster than the
 built-in solver for large 3D models. Otherwise the built-in solver is used. MKL is free and
 optional: install it with `pip install mkl` (Python 3), or set the environment variable
-`TELLUS3D_MKL` to the full path of `mkl_rt.2.dll` (Windows) or `libmkl_rt.dylib` (Intel
+`TELLUS3D_MKL` to the full path of `mkl_rt.3.dll` (Windows, MKL 2025 and later; `mkl_rt.2.dll` for older MKL) or `libmkl_rt.dylib` (Intel
 Mac). MKL runs on Intel and AMD processors, so Apple Silicon Macs use the built-in solver.
 The calculation log names the solver in its first lines. All three solvers give the same
 results.
@@ -94,8 +94,8 @@ results.
 
 | System | File | Notes |
 |---|---|---|
-| macOS 11 or later, Intel or Apple Silicon | [`macos/Tellus3D-0.1.3-macos-universal.dmg`](macos/Tellus3D-0.1.3-macos-universal.dmg) | Open the DMG and drag **Tellus3D** into **Applications**. |
-| Windows 10 or 11, 64-bit | [`windows/Tellus3D-0.1.3-windows-x64.zip`](windows/Tellus3D-0.1.3-windows-x64.zip) | Unzip the folder anywhere and run `Tellus3D.exe`. Keep `tigrim.exe` beside it, because the chat assistant uses it. |
+| macOS 11 or later, Intel or Apple Silicon | [`macos/Tellus3D-0.2.0-macos-universal.dmg`](macos/Tellus3D-0.2.0-macos-universal.dmg) | Open the DMG and drag **Tellus3D** into **Applications**. |
+| Windows 10 or 11, 64-bit | [`windows/Tellus3D-0.2.0-windows-x64.zip`](windows/Tellus3D-0.2.0-windows-x64.zip) | Unzip the folder anywhere and run `Tellus3D.exe`. Keep `tigrim.exe` beside it, because the chat assistant uses it. |
 
 The programs are not signed by a registered developer, so the system warns you the first
 time. On macOS, right-click **Tellus3D** in Applications, choose **Open**, and confirm with
