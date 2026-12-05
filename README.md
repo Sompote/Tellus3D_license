@@ -119,6 +119,32 @@ computers:
 You will receive a key of the form `T3D-XXXX-XXXX-XXXX-XXXX-XXXX`. Keep it private,
 because anyone with the key could use one of your seats.
 
+### Tellus3D Academic (0.2.0a)
+
+**Tellus3D Academic** is a separate download for teaching and university research. It is
+the same program with limits that keep consulting work for the full version, it still
+needs a licence key, and its top bar reads **Academic edition**. The limits apply in the
+window, in the chat assistant and through MCP alike, whichever key is entered.
+
+| | Tellus3D Academic 0.2.0a | Tellus3D 0.2.0 |
+|---|---|---|
+| Mesh size | up to 20,000 elements | no limit |
+| Phases after the initial phase | up to 4 | no limit |
+| Soil models | linear elastic, Mohr-Coulomb, Hardening Soil, Soft Soil | also HS small and Soft Soil Creep |
+| Analyses | plastic, consolidation, safety (strength reduction) | also dynamic analysis |
+| Structures | up to 5 plates and 5 piles | no limit, also TBM tunnels and vertical drain fields |
+| Where it calculates | this computer (CPU, MKL PARDISO or a local NVIDIA GPU) | also a compute server or a rented cloud GPU |
+| Reports and result views | marked "Tellus3D Academic, not for design" | unmarked |
+
+| System | Academic download | Install |
+|---|---|---|
+| macOS 11 or later, Intel or Apple Silicon | [`academic/Tellus3D-0.2.0a-macos-universal.dmg`](academic/Tellus3D-0.2.0a-macos-universal.dmg) | as for Tellus3D above (it installs as **Tellus3D** and replaces the full version on that computer) |
+| Windows 10 or 11, 64-bit | [`academic/Tellus3D-0.2.0a-windows-x64.zip`](academic/Tellus3D-0.2.0a-windows-x64.zip) | as for Tellus3D above |
+
+The Footing and Borehole profile templates fit the Academic limits at their default element
+size. A model beyond a limit is not lost: Tellus3D Academic explains which limit it meets
+when you calculate, and the same project file calculates in full in Tellus3D 0.2.0.
+
 ## Step 2: activate Tellus3D
 
 Start Tellus3D while connected to the internet. The first screen asks for the key, so
