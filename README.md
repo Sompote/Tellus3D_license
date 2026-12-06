@@ -104,6 +104,20 @@ appears. A 3D calculation needs much more memory than a plane-strain one, so 8 G
 memory is the minimum for ordinary models and 16 GB or more is advisable for fine meshes
 and tunnel drives.
 
+## User manual
+
+The [Tellus3D user manual](docs/Tellus3D_User_Manual.pdf) (PDF, 47 pages) shows how to use
+the program with its own screenshots, so read it alongside your first model. Its tutorial
+builds a square footing on sand over clay step by step, from the start page through soil,
+load, water, mesh and stages to the results and a hand check, and the finished project
+[`footing_tutorial.tellus3d`](docs/examples/footing_tutorial.tellus3d) lets you compare your
+model with it at any step. The manual also covers drawn clusters, an earth dam across a
+valley, a reference of every input, the chat assistant, and how to connect Claude and other
+AI assistants through MCP, with a recorded Claude Code session.
+[`MCP.md`](docs/MCP.md) is the matching guide written for the AI assistant itself, and it
+lists every tool with all its parameters, so give it to the assistant as described in
+[Step 4](#step-4-optional-connect-claude-or-chatgpt-through-mcp).
+
 ## Step 1: get a licence key
 
 Ask for a key by e-mail to **[tellusfem@gmail.com](mailto:tellusfem@gmail.com)** and give
@@ -209,6 +223,13 @@ deflection" is answered with the solver's numbers. The server uses the same lice
 program, so activate Tellus3D first ([Step 2](#step-2-activate-tellus3d)), and it works on
 ordinary `.tellus3d` files, so a project the assistant saves opens in Tellus3D for
 checking.
+
+Before the assistant starts, give it [`MCP.md`](docs/MCP.md): put it in the project folder and
+tell the assistant to read it (in Claude Code, add `Read MCP.md before using the tellus3d
+tools.` to the folder's `CLAUDE.md`), or attach it to a Claude Project. It explains the units,
+the sign conventions, the order in which to build a model and the checks a sound model needs,
+and Section 14 of the [user manual](docs/Tellus3D_User_Manual.pdf) shows the set-up step by
+step.
 
 Each assistant needs the full path of the Tellus3D program:
 
