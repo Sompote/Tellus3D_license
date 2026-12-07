@@ -18,9 +18,11 @@ stdout, keeps one project in memory, and writes files only where a tool is told 
 | Windows (release zip) | `C:\path\to\Tellus3D\tellus3d.exe --mcp` |
 | Built from source | `<source>/target/release/tellus3d --mcp` |
 
-A released build needs the licence that the Tellus3D app activated on the same computer. Open
-the app once and enter the key, or run `tellus3d --activate <key>`; `tellus3d --licence` shows
-the state. Without it every tool answers that Tellus3D is not activated.
+The free Tellus3D Academic (0.2.1a) needs no key, so its server works at once, within the
+Academic limits. The full release (0.2.0) needs the licence that the Tellus3D app activated on
+the same computer: open the app once and enter the key, or run `tellus3d --activate <key>`
+(`tellus3d --licence` shows the state). Without it every tool answers that Tellus3D is not
+activated.
 
 **Claude Code**, once per user:
 
