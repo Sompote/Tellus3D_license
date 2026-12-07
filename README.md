@@ -13,7 +13,9 @@ which you activate once on each computer.
 
 **Quick start.** Download the program for your system from the [Download](#download)
 section, e-mail [tellusfem@gmail.com](mailto:tellusfem@gmail.com) for a Tellus3D licence
-key, and paste the key into the activation screen the first time Tellus3D starts.
+key, and paste the key into the activation screen the first time Tellus3D starts. For teaching and
+university research, the free [Tellus3D Academic](#tellus3d-academic-021a-free-no-key)
+needs no key at all.
 Activation needs the internet once, and after that Tellus3D runs on your computer like any
 desktop program. A key for Tellus (the plane-strain program) does not unlock Tellus3D,
 because the two programs are licensed separately.
@@ -128,19 +130,21 @@ computers:
 - your affiliation (university or company),
 - your e-mail address,
 - how many computers will run Tellus3D,
-- the plan you need (academic, standard or trial).
+- the plan you need (standard or trial).
 
 You will receive a key of the form `T3D-XXXX-XXXX-XXXX-XXXX-XXXX`. Keep it private,
 because anyone with the key could use one of your seats.
 
-### Tellus3D Academic (0.2.0a)
+### Tellus3D Academic (0.2.1a): free, no key
 
-**Tellus3D Academic** is a separate download for teaching and university research. It is
-the same program with limits that keep consulting work for the full version, it still
-needs a licence key, and its top bar reads **Academic edition**. The limits apply in the
-window, in the chat assistant and through MCP alike, whichever key is entered.
+**Tellus3D Academic** is a separate, free download for teaching and university research.
+It is the same program with limits that keep consulting work for the full version, and it
+**needs no licence key and no activation**, so it starts straight away, and its top bar
+reads **Academic edition · free, no key**. The limits apply in the window, in the chat
+assistant and through MCP alike, so `tellus3d --mcp` works for scripted and agent-driven
+runs without a key. Steps 1 and 2 below apply only to the full Tellus3D 0.2.0.
 
-| | Tellus3D Academic 0.2.0a | Tellus3D 0.2.0 |
+| | Tellus3D Academic 0.2.1a | Tellus3D 0.2.0 |
 |---|---|---|
 | Mesh size | up to 20,000 elements | no limit |
 | Phases after the initial phase | up to 4 | no limit |
@@ -149,11 +153,12 @@ window, in the chat assistant and through MCP alike, whichever key is entered.
 | Structures | up to 5 plates and 5 piles | no limit, also TBM tunnels and vertical drain fields |
 | Where it calculates | this computer (CPU, MKL PARDISO or a local NVIDIA GPU) | also a compute server or a rented cloud GPU |
 | Reports and result views | marked "Tellus3D Academic, not for design" | unmarked |
+| Licence key | none | needed |
 
 | System | Academic download | Install |
 |---|---|---|
-| macOS 11 or later, Intel or Apple Silicon | [`academic/Tellus3D-0.2.0a-macos-universal.dmg`](academic/Tellus3D-0.2.0a-macos-universal.dmg) | as for Tellus3D above (it installs as **Tellus3D** and replaces the full version on that computer) |
-| Windows 10 or 11, 64-bit | [`academic/Tellus3D-0.2.0a-windows-x64.zip`](academic/Tellus3D-0.2.0a-windows-x64.zip) | as for Tellus3D above |
+| macOS 11 or later, Intel or Apple Silicon | [`academic/Tellus3D-0.2.1a-macos-universal.dmg`](academic/Tellus3D-0.2.1a-macos-universal.dmg) | as for Tellus3D above (it installs as **Tellus3D** and replaces the full version on that computer) |
+| Windows 10 or 11, 64-bit | [`academic/Tellus3D-0.2.1a-windows-x64.zip`](academic/Tellus3D-0.2.1a-windows-x64.zip) | as for Tellus3D above |
 
 The Footing and Borehole profile templates fit the Academic limits at their default element
 size. A model beyond a limit is not lost: Tellus3D Academic explains which limit it meets
