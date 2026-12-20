@@ -13,12 +13,11 @@ which you activate once on each computer.
 
 **Quick start.** Download the program for your system from the [Download](#download)
 section, e-mail [tellusfem@gmail.com](mailto:tellusfem@gmail.com) for a Tellus3D licence
-key, and paste the key into the activation screen the first time Tellus3D starts. For teaching and
-university research, the free [Tellus3D Academic](#tellus3d-academic-021a-free-no-key)
-needs no key at all.
+key, and paste the key into the activation screen the first time Tellus3D starts.
 Activation needs the internet once, and after that Tellus3D runs on your computer like any
 desktop program. A key for Tellus (the plane-strain program) does not unlock Tellus3D,
-because the two programs are licensed separately.
+because the two programs are licensed separately. For teaching and university research,
+the free [Tellus3D Academic](#tellus3d-academic-021a-free-no-key) needs no key at all.
 
 ![Tellus3D results of a TBM drive: settlement over the bore and the lining, shown on a 3D mesh with a section cut](docs/images/tellus3d-tunnel.jpg)
 
@@ -92,12 +91,26 @@ Mac). MKL runs on Intel and AMD processors, so Apple Silicon Macs use the built-
 The calculation log names the solver in its first lines. All three solvers give the same
 results.
 
+**Several GPUs (new in 0.2.2).** A model whose factor is too large for one card can be
+split over several NVIDIA GPUs in one computer, so that their memory adds up. Set the
+environment variable `TELLUS3D_GPUS` to `all`, to a count such as `2` (the first two cards)
+or to a list such as `0,1`, and the log then reads "cuDSS on 2 GPUs (0,1)". If the
+multi-GPU mode cannot start, Tellus3D warns and uses the first card alone. This mode has
+been run on Linux GPU servers, where a dynamic model of 1.18 million 10-node elements and
+5.1 million equations, whose factor needs about 92 GB, calculated on two A100 80 GB cards.
+On Windows, Tellus3D 0.2.2 now finds the CUDA runtime (`cudart64_12.dll`) and cuDSS
+(`cudss64_0.dll`) on the `PATH`, or at the paths in `TELLUS3D_CUDART` and `TELLUS3D_CUDSS`,
+whereas several GPUs on one Windows computer have not yet been tested. Linear dynamic
+analyses are also faster in 0.2.2, because each time step now uses stored stiffness, mass
+and damping matrices, which cut the run time of the 1.18-million-element model from 6,427 s to 3,405 s with
+the same results.
+
 ## Download
 
 | System | File | Notes |
 |---|---|---|
-| macOS 11 or later, Intel or Apple Silicon | [`macos/Tellus3D-0.2.0-macos-universal.dmg`](macos/Tellus3D-0.2.0-macos-universal.dmg) | Open the DMG and drag **Tellus3D** into **Applications**. |
-| Windows 10 or 11, 64-bit | [`windows/Tellus3D-0.2.0-windows-x64.zip`](windows/Tellus3D-0.2.0-windows-x64.zip) | Unzip the folder anywhere and run `Tellus3D.exe`. Keep `tigrim.exe` beside it, because the chat assistant uses it. |
+| macOS 11 or later, Intel or Apple Silicon | [`macos/Tellus3D-0.2.2-macos-universal.dmg`](macos/Tellus3D-0.2.2-macos-universal.dmg) | Open the DMG and drag **Tellus3D** into **Applications**. |
+| Windows 10 or 11, 64-bit | [`windows/Tellus3D-0.2.2-windows-x64.zip`](windows/Tellus3D-0.2.2-windows-x64.zip) | Unzip the folder anywhere and run `Tellus3D.exe`. Keep `tigrim.exe` beside it, because the chat assistant uses it. |
 
 The programs are not signed by a registered developer, so the system warns you the first
 time. On macOS, right-click **Tellus3D** in Applications, choose **Open**, and confirm with
@@ -142,9 +155,9 @@ It is the same program with limits that keep consulting work for the full versio
 **needs no licence key and no activation**, so it starts straight away, and its top bar
 reads **Academic edition · free, no key**. The limits apply in the window, in the chat
 assistant and through MCP alike, so `tellus3d --mcp` works for scripted and agent-driven
-runs without a key. Steps 1 and 2 below apply only to the full Tellus3D 0.2.0.
+runs without a key. Steps 1 and 2 below apply only to the full Tellus3D 0.2.2.
 
-| | Tellus3D Academic 0.2.1a | Tellus3D 0.2.0 |
+| | Tellus3D Academic 0.2.1a | Tellus3D 0.2.2 |
 |---|---|---|
 | Mesh size | up to 20,000 elements | no limit |
 | Phases after the initial phase | up to 4 | no limit |
@@ -162,7 +175,7 @@ runs without a key. Steps 1 and 2 below apply only to the full Tellus3D 0.2.0.
 
 The Footing and Borehole profile templates fit the Academic limits at their default element
 size. A model beyond a limit is not lost: Tellus3D Academic explains which limit it meets
-when you calculate, and the same project file calculates in full in Tellus3D 0.2.0.
+when you calculate, and the same project file calculates in full in Tellus3D 0.2.2.
 
 ## Step 2: activate Tellus3D
 
