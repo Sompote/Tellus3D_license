@@ -253,6 +253,7 @@ Add a soil material (missing properties copy the first material).
 | `psi` | number |  |
 | `r_f` | number | failure ratio (0.9) |
 | `rayleigh` | array of number | dynamic phases: Rayleigh damping [alpha 1/s, beta s], C = alpha M + beta K |
+| `unsaturated` | object or boolean | suction above the water level (off by default): false switches it off, true uses the defaults, or an object with the van Genuchten alpha [1/m] and n (> 1), s_res (residual saturation), l (Mualem, 0.5), porosity (null: gamma_unsat above the water; given: the unit weight follows the saturation) and suction_max [kPa] (the largest suction that counts, 100; null: no limit). Effective stress sigma' = sigma - Se p, so the strength gains Se s tan phi; steady seepage takes the relative permeability from the curve. Pore pressures are then positive (suction) above the water level. No wetting collapse |
 
 #### `update_soil_material`
 
@@ -292,6 +293,7 @@ Change properties of a soil material.
 | `psi` | number |  |
 | `r_f` | number | failure ratio (0.9) |
 | `rayleigh` | array of number | dynamic phases: Rayleigh damping [alpha 1/s, beta s], C = alpha M + beta K |
+| `unsaturated` | object or boolean | suction above the water level (off by default): false switches it off, true uses the defaults, or an object with the van Genuchten alpha [1/m] and n (> 1), s_res (residual saturation), l (Mualem, 0.5), porosity (null: gamma_unsat above the water; given: the unit weight follows the saturation) and suction_max [kPa] (the largest suction that counts, 100; null: no limit). Effective stress sigma' = sigma - Se p, so the strength gains Se s tan phi; steady seepage takes the relative permeability from the curve. Pore pressures are then positive (suction) above the water level. No wetting collapse |
 
 #### `set_soil_layers`
 

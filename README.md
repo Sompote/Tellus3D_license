@@ -44,6 +44,24 @@ cut-off, Hardening Soil and HS small for stiffness that depends on stress and st
 Soft Soil and Soft Soil Creep for soft clays. Each soil is drained or undrained, with its
 own horizontal and vertical permeability.
 
+**Unsaturated soil (new in 0.2.3).** Above the water level a soil can now use its suction.
+Switch on **Suction** in the soil's properties, and give the van Genuchten retention curve
+(α, n and the residual saturation) from a laboratory test. The suction then adds to the
+effective stress, so it raises the Mohr-Coulomb strength, and a Safety phase reduces that
+part together with c' and φ'. Steady seepage takes the permeability above the phreatic
+surface from the same curve, and the unit weight can follow the degree of saturation when
+you enter the porosity. A limit on the suction that counts (100 kPa unless you change it)
+guards against the very large values that a deep water level would give. Suction is **off**
+unless you switch it on, and projects without it calculate as they did in 0.2.2.
+
+This version has limits that matter in design. The flow is steady, so a rainstorm or a
+falling reservoir is not followed in time, and rainfall cannot yet be entered in the
+program. Consolidation phases use the saturated permeability above the water. Wetting never
+causes collapse in the model, so do not use it for the settlement of loose or collapsible
+fill on first wetting. Rain can remove suction, so check a slope or a dam without it too.
+
+![The soil properties of a dam fill with Suction switched on: van Genuchten values, porosity and the limit on the suction](docs/images/tellus3d-suction.jpg)
+
 **Structures, tunnels and drains.** Plates model walls and slabs as shell elements, either
 tied to the soil or joined to it by interface elements with Coulomb strength. Embedded
 piles carry load by skin friction and base resistance. A TBM tunnel is driven ring by ring,
@@ -98,7 +116,7 @@ or to a list such as `0,1`, and the log then reads "cuDSS on 2 GPUs (0,1)". If t
 multi-GPU mode cannot start, Tellus3D warns and uses the first card alone. This mode has
 been run on Linux GPU servers, where a dynamic model of 1.18 million 10-node elements and
 5.1 million equations, whose factor needs about 92 GB, calculated on two A100 80 GB cards.
-On Windows, Tellus3D 0.2.2 now finds the CUDA runtime (`cudart64_12.dll`) and cuDSS
+On Windows, Tellus3D 0.2.2 and later find the CUDA runtime (`cudart64_12.dll`) and cuDSS
 (`cudss64_0.dll`) on the `PATH`, or at the paths in `TELLUS3D_CUDART` and `TELLUS3D_CUDSS`,
 whereas several GPUs on one Windows computer have not yet been tested. Linear dynamic
 analyses are also faster in 0.2.2, because each time step now uses stored stiffness, mass
@@ -109,8 +127,8 @@ the same results.
 
 | System | File | Notes |
 |---|---|---|
-| macOS 11 or later, Intel or Apple Silicon | [`macos/Tellus3D-0.2.2-macos-universal.dmg`](macos/Tellus3D-0.2.2-macos-universal.dmg) | Open the DMG and drag **Tellus3D** into **Applications**. |
-| Windows 10 or 11, 64-bit | [`windows/Tellus3D-0.2.2-windows-x64.zip`](windows/Tellus3D-0.2.2-windows-x64.zip) | Unzip the folder anywhere and run `Tellus3D.exe`. Keep `tigrim.exe` beside it, because the chat assistant uses it. |
+| macOS 11 or later, Intel or Apple Silicon | [`macos/Tellus3D-0.2.3-macos-universal.dmg`](macos/Tellus3D-0.2.3-macos-universal.dmg) | Open the DMG and drag **Tellus3D** into **Applications**. |
+| Windows 10 or 11, 64-bit | [`windows/Tellus3D-0.2.3-windows-x64.zip`](windows/Tellus3D-0.2.3-windows-x64.zip) | Unzip the folder anywhere and run `Tellus3D.exe`. Keep `tigrim.exe` beside it, because the chat assistant uses it. |
 
 The programs are not signed by a registered developer, so the system warns you the first
 time. On macOS, right-click **Tellus3D** in Applications, choose **Open**, and confirm with
@@ -155,13 +173,14 @@ It is the same program with limits that keep consulting work for the full versio
 **needs no licence key and no activation**, so it starts straight away, and its top bar
 reads **Academic edition · free, no key**. The limits apply in the window, in the chat
 assistant and through MCP alike, so `tellus3d --mcp` works for scripted and agent-driven
-runs without a key. Steps 1 and 2 below apply only to the full Tellus3D 0.2.2.
+runs without a key. Steps 1 and 2 below apply only to the full Tellus3D 0.2.3.
 
-| | Tellus3D Academic 0.2.1a | Tellus3D 0.2.2 |
+| | Tellus3D Academic 0.2.1a | Tellus3D 0.2.3 |
 |---|---|---|
 | Mesh size | up to 20,000 elements | no limit |
 | Phases after the initial phase | up to 4 | no limit |
 | Soil models | linear elastic, Mohr-Coulomb, Hardening Soil, Soft Soil | also HS small and Soft Soil Creep |
+| Unsaturated soil (suction) | not included | included |
 | Analyses | plastic, consolidation, safety (strength reduction) | also dynamic analysis |
 | Structures | up to 5 plates and 5 piles | no limit, also TBM tunnels and vertical drain fields |
 | Where it calculates | this computer (CPU, MKL PARDISO or a local NVIDIA GPU) | also a compute server or a rented cloud GPU |
@@ -175,7 +194,7 @@ runs without a key. Steps 1 and 2 below apply only to the full Tellus3D 0.2.2.
 
 The Footing and Borehole profile templates fit the Academic limits at their default element
 size. A model beyond a limit is not lost: Tellus3D Academic explains which limit it meets
-when you calculate, and the same project file calculates in full in Tellus3D 0.2.2.
+when you calculate, and the same project file calculates in full in Tellus3D 0.2.3.
 
 ## Step 2: activate Tellus3D
 
